@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Contagem Regressiva</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #0a0a0a;
+      color: #ffffff;
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    #container {
+      text-align: center;
+    }
+
+    #topo {
+      font-size: 1.2rem;
+      opacity: 0.7;
+      margin-bottom: 15px;
+      letter-spacing: 2px;
+    }
+
+    #contador {
+      font-size: 4rem;
+      letter-spacing: 3px;
+      margin: 10px 0;
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .bloco {
+      display: flex;
+      align-items: baseline;
+      gap: 5px;
+    }
+
+    .numero {
+      font-size: 3.5rem;
+    }
+
+    .label {
+      font-size: 0.9rem;
+      opacity: 0.7;
+    }
+
+    #baixo {
+      font-size: 1.1rem;
+      opacity: 0.8;
+      margin-top: 10px;
+    }
+
+    #data {
+      font-size: 0.9rem;
+      opacity: 0.6;
+      margin-top: 5px;
+    }
+
+    #emoji {
+      margin-top: 8px;
+      font-size: 1.3rem;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="container">
+    <div id="topo">Faltam:</div>
+    
+    <div id="contador">
+      <div class="bloco"><span class="numero" id="dias">00</span><span class="label">dias</span></div>
+      <div class="bloco"><span class="numero" id="horas">00</span><span class="label">horas</span></div>
+      <div class="bloco"><span class="numero" id="minutos">00</span><span class="label">minutos</span></div>
+      <div class="bloco"><span class="numero" id="segundos">00</span><span class="label">segundos</span></div>
+    </div>
+    
+    <div id="baixo">Para O XXX EAC Catedral!</div>
+      <div id="emoji">❤️💛💚💙🤎</div>
+      <div id="data">(01 De Agosto De 2026, Às 07:00)</div>
+  
+  </div>
+
+  <script>
+    const dataFinal = new Date("2026-08-01T07:00:00-03:00").getTime();
+
+    function atualizarContador() {
+      const agora = new Date().getTime();
+      const diferenca = dataFinal - agora;
+
+      if (diferenca <= 0) {
+        document.getElementById("dias").innerText = "00";
+        document.getElementById("horas").innerText = "00";
+        document.getElementById("minutos").innerText = "00";
+        document.getElementById("segundos").innerText = "00";
+        return;
+      }
+
+      const dias = Math.floor(diferenca / (1000 * 60 * 60 * 24));
+      const horas = Math.floor((diferenca / (1000 * 60 * 60)) % 24);
+      const minutos = Math.floor((diferenca / (1000 * 60)) % 60);
+      const segundos = Math.floor((diferenca / 1000) % 60);
+
+      document.getElementById("dias").innerText = String(dias).padStart(2, '0');
+      document.getElementById("horas").innerText = String(horas).padStart(2, '0');
+      document.getElementById("minutos").innerText = String(minutos).padStart(2, '0');
+      document.getElementById("segundos").innerText = String(segundos).padStart(2, '0');
+    }
+
+    setInterval(atualizarContador, 1000);
+    atualizarContador();
+  </script>
+
+</body>
+</html>
