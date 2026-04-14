@@ -25,6 +25,7 @@
 
     #container {
       text-align: center;
+      width: 90%;
     }
 
     #topo {
@@ -35,13 +36,11 @@
     }
 
     #contador {
-      font-size: 4rem;
-      letter-spacing: 3px;
-      margin: 10px 0;
       display: flex;
       justify-content: center;
-      gap: 15px;
+      gap: 20px;
       flex-wrap: wrap;
+      margin: 10px 0;
     }
 
     .bloco {
@@ -75,6 +74,46 @@
       margin-top: 8px;
       font-size: 1.3rem;
     }
+
+    /* 📱 MODO CELULAR */
+    @media (max-width: 600px) {
+
+      #topo {
+        font-size: 1.5rem;
+      }
+
+      .numero {
+        font-size: 3.2rem;
+      }
+
+      .label {
+        font-size: 0.8rem;
+      }
+
+      #contador {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px 10px;
+      }
+
+      /* ordem: dias, horas em cima / minutos, segundos em baixo */
+      .bloco:nth-child(1) { grid-column: 1; grid-row: 1; }
+      .bloco:nth-child(2) { grid-column: 2; grid-row: 1; }
+      .bloco:nth-child(3) { grid-column: 1; grid-row: 2; }
+      .bloco:nth-child(4) { grid-column: 2; grid-row: 2; }
+
+      #baixo {
+        font-size: 1.2rem;
+      }
+
+      #data {
+        font-size: 1rem;
+      }
+
+      #emoji {
+        font-size: 1.5rem;
+      }
+    }
   </style>
 </head>
 
@@ -91,9 +130,8 @@
     </div>
     
     <div id="baixo">Para O XXX EAC Catedral!</div>
-      <div id="emoji">❤️💛💚💙🤎</div>
-      <div id="data">(01 De Agosto De 2026, Às 07:00)</div>
-  
+    <div id="data">(01 De Agosto De 2026, Às 07:00)</div>
+    <div id="emoji">❤️💛💚💙🤎</div>
   </div>
 
   <script>
@@ -103,13 +141,7 @@
       const agora = new Date().getTime();
       const diferenca = dataFinal - agora;
 
-      if (diferenca <= 0) {
-        document.getElementById("dias").innerText = "00";
-        document.getElementById("horas").innerText = "00";
-        document.getElementById("minutos").innerText = "00";
-        document.getElementById("segundos").innerText = "00";
-        return;
-      }
+      if (diferenca <= 0) return;
 
       const dias = Math.floor(diferenca / (1000 * 60 * 60 * 24));
       const horas = Math.floor((diferenca / (1000 * 60 * 60)) % 24);
